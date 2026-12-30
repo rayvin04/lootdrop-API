@@ -28,7 +28,7 @@ function GithubIcon({ className }) {
 }
 
 /* ==================== VIEW 1: PLAYGROUND ==================== */
-function PlaygroundView({ onApiStatus }) {
+function PlaygroundView() {
   const [type, setType] = useState('any');
   const [rarity, setRarity] = useState('any');
   const [data, setData] = useState(null);
@@ -72,14 +72,12 @@ function PlaygroundView({ onApiStatus }) {
       const res = await fetch(targetUrl);
       const json = await res.json();
       setData(json);
-      onApiStatus(res.ok ? 'ok' : 'err');
     } catch {
       setError('Could not reach API.');
-      onApiStatus('err');
     } finally {
       setLoading(false);
     }
-  }, [onApiStatus]);
+  }, []);
 
   useEffect(() => {
     fetchItem(url);
@@ -528,9 +526,10 @@ function AboutView() {
       link: { href: 'https://github.com/rayvin04/lootdrop-API', label: 'github.com/rayvin04/lootdrop-API' },
     },
     {
-      title: 'Author',
-      body: 'Built by Rayvin Gianan. Custom 32×32 chest logo drawn in Aseprite.',
+      title: 'Created by Rayvin Gianan',
+      body: 'API, site, and both custom pixel-art logos (32×32 chest & 16×16 icon) created by Rayvin Gianan in Aseprite.',
       link: { href: 'https://rayvingianan.r4yv.tech/', label: 'rayvingianan.r4yv.tech' },
+      showLogos: true,
     },
   ];
 
@@ -545,15 +544,35 @@ function AboutView() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {cards.map((c) => (
-          <div key={c.title} className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 flex flex-col gap-2">
-            <h3 className="m-0 text-base font-semibold text-[var(--text)]">{c.title}</h3>
-            <p className="m-0 text-sm leading-relaxed text-[var(--muted)] text-pretty">{c.body}</p>
+          <div key={c.title} className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 flex flex-col gap-3">
+            <div className="flex flex-col gap-2">
+              <h3 className="m-0 text-base font-semibold text-[var(--text)]">{c.title}</h3>
+              <p className="m-0 text-sm leading-relaxed text-[var(--muted)] text-pretty">{c.body}</p>
+            </div>
+            {c.showLogos && (
+              <div className="flex items-center gap-3 pt-1">
+                <div className="flex items-center gap-2.5 rounded-lg border border-[var(--border)] bg-[var(--code-bg)] px-3 py-2">
+                  <img src="/logo.png" width={40} height={40} alt="LootDrop API 32x32 chest logo by Rayvin Gianan" className="pixel-art size-10" />
+                  <div className="flex flex-col">
+                    <span className="text-xs font-medium text-[var(--text)]">Main logo</span>
+                    <span className="text-[11px] font-mono text-[var(--muted)]">32×32 px</span>
+                  </div>
+                </div>
+                <div className="flex items-center gap-2.5 rounded-lg border border-[var(--border)] bg-[var(--code-bg)] px-3 py-2">
+                  <img src="/favicon.png" width={32} height={32} alt="LootDrop API 16x16 favicon logo by Rayvin Gianan" className="pixel-art size-8" />
+                  <div className="flex flex-col">
+                    <span className="text-xs font-medium text-[var(--text)]">Favicon</span>
+                    <span className="text-[11px] font-mono text-[var(--muted)]">16×16 px</span>
+                  </div>
+                </div>
+              </div>
+            )}
             {c.link && (
               <a
                 href={c.link.href}
                 target="_blank"
                 rel="noopener"
-                className="mt-1 inline-flex w-fit text-sm font-medium text-[var(--link)] hover:underline underline-offset-4"
+                className="inline-flex w-fit text-sm font-medium text-[var(--link)] hover:underline underline-offset-4"
               >
                 {c.link.label}
               </a>
@@ -573,7 +592,6 @@ export default function App() {
   });
   const [theme, setTheme] = useState(() => document.documentElement.dataset.theme || 'dark');
   const [drawerOpen, setDrawerOpen] = useState(false);
-  const [apiStatus, setApiStatus] = useState('checking');
 
   function toggleTheme() {
     const next = theme === 'dark' ? 'light' : 'dark';
@@ -701,7 +719,6 @@ export default function App() {
                   )}
                 >
                   <span>{item.label}</span>
-                  {active && <span className="size-1.5 rounded-full bg-[var(--accent)]" aria-hidden="true" />}
                 </a>
               );
             })}
@@ -728,25 +745,12 @@ export default function App() {
             <GithubIcon className="size-[18px] shrink-0" />
             <span>View on GitHub</span>
           </a>
-
-          <div className="mt-2 inline-flex items-center gap-2 self-start rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-2.5 py-1 text-xs">
-            <span
-              className={cn(
-                'size-1.5 rounded-full',
-                apiStatus === 'ok' ? 'bg-[var(--ok)]' : apiStatus === 'err' ? 'bg-[var(--err)]' : 'bg-[var(--muted)]',
-              )}
-              aria-hidden="true"
-            />
-            <span className="text-[var(--muted)]">
-              {apiStatus === 'ok' ? 'API Online' : apiStatus === 'err' ? 'Offline' : 'Checking…'}
-            </span>
-          </div>
         </div>
       </aside>
 
       {/* Main Full-Width Workspace */}
       <main id="main" className="flex-1 min-w-0 px-5 py-6 md:px-8 lg:px-10 lg:py-8">
-        {view === 'playground' && <PlaygroundView onApiStatus={setApiStatus} />}
+        {view === 'playground' && <PlaygroundView />}
         {view === 'docs' && <DocsView />}
         {view === 'items' && <ItemTypesView />}
         {view === 'rarities' && <RaritiesView />}
