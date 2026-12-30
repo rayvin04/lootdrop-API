@@ -1,0 +1,17 @@
+GIMP Palette
+Name: LootDrop API Chest
+Columns: 4
+#
+ 20  14  28	Outline
+ 45  34  59	Lock Plate Dark
+ 26  22  37	Site BG (Preview Only)
+ 90  48  26	Wood Dark
+140  78  40	Wood Main
+191 121  64	Wood Highlight
+223 161 102	Wood Bright
+155  95  18	Gold Dark
+229 164  34	Gold Main
+255 224 102	Gold Highlight
+255 149  20	Legendary Glow Orange
+255 244 194	Warm Glow Cream
+255 255 255	Sparkle White

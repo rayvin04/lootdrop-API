@@ -1,0 +1,16 @@
+{
+  "name": "lootdrop-api",
+  "version": "1.0.0",
+  "description": "Free RPG loot API with procedurally drawn pixel-art icons. No key needed.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "node scripts/dev-server.js",
+    "test": "node --test tests/",
+    "preview-icons": "node scripts/preview-icons.js"
+  }
+}

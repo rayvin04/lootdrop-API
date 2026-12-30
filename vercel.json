@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "outputDirectory": "public",
+  "rewrites": [
+    { "source": "/api/item/random/:count", "destination": "/api/item?mode=random&count=:count" },
+    { "source": "/api/item/random", "destination": "/api/item?mode=random" },
+    { "source": "/api/item/seed/:seed", "destination": "/api/item?mode=seed&seed=:seed" },
+    { "source": "/api/item/:type/random/:count", "destination": "/api/item?mode=random&type=:type&count=:count" },
+    { "source": "/api/item/:type/random", "destination": "/api/item?mode=random&type=:type" },
+    { "source": "/api/icon/:seed", "destination": "/api/icon?seed=:seed" }
+  ]
+}
