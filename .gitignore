@@ -3,3 +3,6 @@ node_modules
 icon-preview.png
 .DS_Store
 Thumbs.db
+
+.vercel
+.env*
