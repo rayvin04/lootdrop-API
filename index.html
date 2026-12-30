@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LootDrop API — Free RPG Loot & Pixel-Art Icon API</title>
+  <meta name="description" content="Free, zero-auth REST API that generates random RPG loot as JSON with matching 16x16 procedural pixel-art icons (SVG & PNG)." />
+  <meta name="theme-color" content="#111315" />
+  <meta property="og:title" content="LootDrop API — Free RPG Loot & Pixel-Art Icons" />
+  <meta property="og:description" content="Free, zero-auth REST API returning random RPG loot JSON with matching procedural pixel-art icons (SVG & PNG)." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://lootdrop-api.r4yv.tech" />
+  <meta property="og:image" content="https://lootdrop-api.r4yv.tech/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/favicon.png" sizes="32x32" type="image/png" />
+  <link rel="icon" href="/favicon-16.png" sizes="16x16" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('lootdrop-theme');
+        var theme = saved === 'light' || saved === 'dark'
+          ? saved
+          : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.dataset.theme = theme;
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.content = theme === 'light' ? '#f6f7f9' : '#111315';
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+</html>

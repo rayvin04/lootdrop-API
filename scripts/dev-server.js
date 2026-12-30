@@ -7,7 +7,7 @@ import { extname, join, normalize, resolve, sep } from 'node:path';
 import { pathToFileURL, fileURLToPath } from 'node:url';
 
 const ROOT = resolve(fileURLToPath(import.meta.url), '../..');
-const PUBLIC = join(ROOT, 'public');
+const PUBLIC = join(ROOT, 'dist');
 const PORT = Number(process.env.PORT ?? 3000);
 const config = JSON.parse(await readFile(join(ROOT, 'vercel.json'), 'utf8'));
 

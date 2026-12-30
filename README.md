@@ -38,7 +38,7 @@ Every icon below is rendered **live** from the API — zero AI, zero copyrighted
 - **10 item types & 5 rarities** — `sword`, `axe`, `bow`, `staff`, `dagger`, `shield`, `helmet`, `potion`, `ring`, `scroll`, weighted across `common` (50%), `uncommon` (25%), `rare` (15%), `epic` (8%), and `legendary` (2%).
 - **Crisp SVG & PNG icons** — 16×16 templates with material palettes, elemental gems, rarity auras, and sparkle pixels (`?size=16..1024`, `?format=svg|png`).
 - **Edge-cached & open CORS** — `Access-Control-Allow-Origin: *` everywhere; 1-year `immutable` CDN cache on seeded routes.
-- **Zero runtime dependencies** — plain Node.js serverless functions + vanilla HTML/CSS/JS interactive playground.
+- **Zero-dependency API backend** — plain Node.js serverless functions on Vercel paired with a React + Tailwind + Radix UI interactive playground.
 
 ---
 
@@ -123,6 +123,8 @@ Requires **Node.js 20+**. Zero packages to install.
 ```bash
 git clone https://github.com/rayvin04/lootdrop-API.git
 cd lootdrop-API
+npm install
+npm run build
 npm run dev
 # Open http://localhost:3000
 ```
@@ -145,13 +147,14 @@ npm run preview-icons
 
 ```text
 lootdrop-api/
-├── api/                 # Vercel serverless functions (item, icon, types, rarities)
+├── api/                 # Zero-dependency Vercel serverless functions (item, icon, types, rarities)
 ├── lib/                 # Seeded RNG, item builder, SVG/PNG renderer, templates & palettes
-├── public/              # Vanilla HTML/CSS/JS interactive docs & playground
-├── assets/              # Original 32x32 & 16x16 Aseprite pixel-art logo sources
+├── src/                 # React + Tailwind + Radix UI interactive docs & playground
+├── public/              # Static icons, custom pixel-art logos, and OG cover
+├── assets/              # Original 32x32 & 16x16 Aseprite logo sources
 ├── scripts/             # Local dev server & icon contact-sheet generator
 ├── tests/               # Built-in node:test unit & API handler tests
-└── vercel.json          # Clean URL rewrites
+└── vercel.json          # Build config & clean URL rewrites
 ```
 
 ---

@@ -1,4 +1,5 @@
 .vercel
+dist
 node_modules
 icon-preview.png
 .DS_Store

@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #111315;
+  --sidebar: #181a1e;
+  --surface: #1b1e23;
+  --surface-2: #22262c;
+  --surface-hover: #2a2f37;
+  --code-bg: #15171b;
+  --border: #2a2f37;
+  --border-strong: #3b424d;
+  --text: #f0f2f5;
+  --muted: #8e97a4;
+  --accent: #f0b429;
+  --accent-hover: #f7c548;
+  --accent-fg: #111315;
+  --link: #f0b429;
+
+  --rarity-common: #9ea6b2;
+  --rarity-uncommon: #4cc964;
+  --rarity-rare: #4d9aff;
+  --rarity-epic: #b370f7;
+  --rarity-legendary: #f59e2d;
+
+  --ok: #4cc964;
+  --err: #f26d6d;
+
+  --j-key: #7db3ff;
+  --j-str: #8cd97c;
+  --j-num: #f5b864;
+  --j-bool: #f08ca8;
+  --j-null: #8b95a3;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f6f7f9;
+  --sidebar: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #eef0f4;
+  --surface-hover: #e5e8ee;
+  --code-bg: #f2f4f7;
+  --border: #dfe3ea;
+  --border-strong: #c4cbd6;
+  --text: #14171c;
+  --muted: #5b6573;
+  --accent: #eab308;
+  --accent-hover: #f2c029;
+  --accent-fg: #14171c;
+  --link: #9e6200;
+
+  --rarity-common: #646e7a;
+  --rarity-uncommon: #198737;
+  --rarity-rare: #1d64d8;
+  --rarity-epic: #7e33c9;
+  --rarity-legendary: #c76900;
+
+  --ok: #198737;
+  --err: #c93232;
+
+  --j-key: #1b5ec4;
+  --j-str: #1a7a3a;
+  --j-num: #b45309;
+  --j-bool: #b81d5b;
+  --j-null: #687382;
+}
+
+@layer base {
+  html, body {
+    height: 100%;
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, 'Cascadia Code', Consolas, monospace;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-fg);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+.pixel-art {
+  image-rendering: pixelated;
+}
+
+/* Custom thin scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+/* JSON token colors */
+.j-key { color: var(--j-key); }
+.j-str { color: var(--j-str); }
+.j-num { color: var(--j-num); }
+.j-bool { color: var(--j-bool); }
+.j-null { color: var(--j-null); }
+
+/* Radix Select popover animation */
+@keyframes selectIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+[data-radix-popper-content-wrapper] [data-state="open"] {
+  animation: selectIn 140ms ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-radix-popper-content-wrapper] [data-state="open"] {
+    animation: none;
+  }
+}
